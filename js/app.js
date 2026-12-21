@@ -810,7 +810,7 @@ h += tripleRow(    "Esha",      "Night Prayer",    eshaStart,   eshaAzaan,   esh
                 moonSightedDate: yearData.sightDate,
                 maghribTime: maghribStart,
                 currentHijriMonth: yearData.hijriMonth,
-                currentHijriYear: yearData.hijri.plit(" ").pop(),
+                currentHijriYear: yearData.hijri.split(" ").pop()
               //  currentHijriDay: hijriDay
             });
             
