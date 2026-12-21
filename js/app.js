@@ -779,21 +779,6 @@ h += tripleRow(    "Esha",      "Night Prayer",    eshaStart,   eshaAzaan,   esh
     
   `;
 
-/*      
-        if (d.events && d.events.length > 0) {
-          h += `<div style="margin-top: 20px; padding: 18px; background: white; border-radius: 20px; box-shadow: 4px 4px 10px var(--shadow-dark);">`;
-          h += `<div style="font-size: 0.7rem; color: var(--primary); font-weight: 900; text-transform: uppercase; border-bottom: 2px solid var(--bg); margin-bottom: 12px; padding-bottom: 5px;">IMPORTANT DATES in ${d.hijriMonth}</div>`;
-          d.events.forEach(ev => {
-            h += `<div style="display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid #f2f7f7; font-size: 0.8rem;">
-                <span style="font-weight: 900; color: var(--primary);">${ev.day}</span>
-                <span>${ev.detail}</span>
-              </div>`;
-          });
-          h += `</div>`;
-        }
-        document.getElementById('content').innerHTML = h;
-*/
-
   if (d.events && d.events.length > 0) {
     h += `<div style="margin-top: 20px; padding: 18px; background: white; border-radius: 20px; box-shadow: 4px 4px 10px var(--shadow-dark);">`;
     h += `<div style="font-size: 0.7rem; color: var(--primary); font-weight: 900; text-transform: uppercase; border-bottom: 2px solid var(--bg); margin-bottom: 12px; padding-bottom: 5px;">IMPORTANT DATES in ${d.hijriMonth}</div>`;
@@ -820,6 +805,22 @@ h += tripleRow(    "Esha",      "Night Prayer",    eshaStart,   eshaAzaan,   esh
         ? `${ev.day} - ${gregorianDate}`
         : ev.day;
 
+          // new added check for magrib rollover
+            const temporaryHijri = applyMaghribHijriRollover({
+                moonSightedDate: yearData.moonSighted,
+                maghribTime: maghribStart,
+                currentHijriMonth: hijriMonth,
+                currentHijriYear: hijriYear,
+                currentHijriDay: hijriDay
+            });
+            
+            if (temporaryHijri) {
+                updateTemporaryHijriDisplay(temporaryHijri);
+            }
+
+
+
+          
       h += `<div style="display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid #f2f7f7; font-size: 0.8rem;">
           <span style="font-weight: 900; color: var(--primary);">${displayDay}</span>
           <span>${ev.detail}</span>
@@ -962,36 +963,6 @@ async function showYearCalendar() {
       showingOriginalYears = false;
 }
             
-/*
-    if (!hijriArchiveData) {
-        try {
-            const response =
-                await fetch(`${API_URL}?action=getYears`);
-            const result = await response.json();
-            if (!result.success) {
-                throw new Error(result.error || "Unable to load archive.");
-            }
-            hijriArchiveData = result.data;
-            buildArchiveYearSelector();
-        } catch (err) {
-            console.error("Hijri archive error:", err);
-            document.getElementById("archiveContent").innerHTML = `
-                <div class="archiveLoader">
-                    Unable to load Hijri Archives.
-                    <br><br>
-                    Please check your connection.
-                </div>
-            `;
-
-            return;
-        }
-
-    } else {
-        buildArchiveYearSelector();
-    }
-    showingOriginalYears = false;
-}
-*/
 
 async function refreshArchiveSilently() {
     try {
@@ -1207,27 +1178,109 @@ function renderMonthlyTimetable(monthIndex) {
   table.appendChild(tbody);
 }
 
-/*
-function renderMonthlyTimetable(monthIndex) {
-  if (!yearData || !Array.isArray(yearData.months)) return;
-  const monthData = yearData.months.find(month => month.monthIndex === monthIndex);
-  const table = document.getElementById('timetableTable');
-  if (!table) return;
 
-  if (!monthData || !Array.isArray(monthData.days)) {
-    table.innerHTML = '<tbody><tr><td>Monthly data unavailable.</td></tr></tbody>';
-    return;
-  }
-  table.innerHTML = '';      
-  monthData.days.forEach(row => {
-    const tr = document.createElement('tr');
-    row.slice(0, 16).forEach((value, columnIndex) => {
-      const cell = document.createElement(columnIndex === 0 ? 'th' : 'td');
-      cell.textContent = value ?? '';
-      tr.appendChild(cell);
-    });
+function applyMaghribHijriRollover({
+    moonSightedDate,
+    maghribTime,
+    currentHijriMonth,
+    currentHijriYear,
+    currentHijriDay
+}) {
+    // Parse Moon Sighted Date: DD Mon YYYY
+    const match = moonSightedDate?.match(
+        /^(\d{1,2})\s+([A-Za-z]{3})\s+(\d{4})$/
+    );
 
-    table.appendChild(tr);
-  });
+    if (!match || !maghribTime || maghribTime === "---") return null;
+
+    const months = [
+        "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+        "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
+    ];
+
+    const monthIndex = months.indexOf(match[2]);
+    if (monthIndex === -1) return null;
+
+    const sightingDate = new Date(
+        Number(match[3]),
+        monthIndex,
+        Number(match[1])
+    );
+
+    // This is the actual Gregorian moon-sighting evening.
+    const today = new Date();
+
+    const sameDay =
+        today.getFullYear() === sightingDate.getFullYear() &&
+        today.getMonth() === sightingDate.getMonth() &&
+        today.getDate() === sightingDate.getDate();
+
+    if (!sameDay) return null;
+
+    // Parse adjusted Maghrib time (HH.MM)
+    const timeParts = maghribTime.replace(":", ".").split(".");
+    if (timeParts.length !== 2) return null;
+
+    const hours = Number(timeParts[0]);
+    const minutes = Number(timeParts[1]);
+
+    if (
+        !Number.isInteger(hours) ||
+        !Number.isInteger(minutes) ||
+        hours < 0 || hours > 23 ||
+        minutes < 0 || minutes > 59
+    ) return null;
+
+    const nowMinutes = today.getHours() * 60 + today.getMinutes();
+    const maghribMinutes = hours * 60 + minutes;
+
+    // Before Maghrib: retain existing display.
+    if (nowMinutes < maghribMinutes) return null;
+
+    // After Maghrib: temporarily display the next Hijri month.
+    let nextMonth = Number(currentHijriMonth) + 1;
+    let nextYear = Number(currentHijriYear);
+
+    if (nextMonth > 12) {
+        nextMonth = 1;
+        nextYear++;
+    }
+
+    return {
+        day: 1,
+        month: nextMonth,
+        year: nextYear
+    };
 }
-*/
+
+
+function updateTemporaryHijriDisplay(rollover) {
+    if (!rollover) return false;
+
+    const hijriDisplay = document.getElementById("isl-hero");
+
+    if (!hijriDisplay) return false;
+
+    const hijriMonths = [
+        "Muharram",
+        "Safar",
+        "Rabi Al-Awwal",
+        "Rabi Al-Thani",
+        "Jumada Al-Awwal",
+        "Jumada Al-Akhirah",
+        "Rajab",
+        "Sha'ban",
+        "Ramadan",
+        "Shawwal",
+        "Dhul Qa'dah",
+        "Dhul Hijjah"
+    ];
+
+    const monthName = hijriMonths[rollover.month - 1];
+
+    hijriDisplay.textContent =
+        `1 ${monthName} ${rollover.year}`;
+
+    return true;
+}
+
