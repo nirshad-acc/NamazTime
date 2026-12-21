@@ -1,0 +1,255 @@
+ :root {
+        --bg: #e0fdfb;      /* #e0fdfb; #8ECDE8; 76C8E8 */         
+        --shadow-light: rgba(255, 255, 255, 0.05);  /* #ffffff */
+        --shadow-dark: rgba(0, 0, 0, 0.25);        /* #b8d9d7; */ 
+        --primary: #1e4d50;      
+        --warning: #b33a3a;
+      }
+
+      body { font-family: 'Poppins', sans-serif; background-color: var(--bg); margin: 0; padding: 10px; display: flex; justify-content: center; }
+      .container { width: 100%; max-width: 480px; background: var(--bg); padding: 15px; border-radius: 25px; box-sizing: border-box; min-height: 98vh; display: block; /* flex-direction: column; */ }
+      
+      h1 { color: var(--primary); text-align: center; font-size: 0.95rem; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 900; }
+
+      #topHeader { display: flex;    justify-content: space-between;   align-items: center;  padding: 10px 14px;
+            }
+      #settingsIcon {  font-size: 20px;  cursor: pointer;  opacity: 0.8;   }
+      
+      #settingsIcon:hover {   opacity: .9;   }
+      .top-banner { display: flex; justify-content: space-between; margin-bottom: 20px; padding: 12px; border-radius: 15px; background: var(--bg); box-shadow: 4px 4px 8px var(--shadow-dark), -4px -4px 8px var(--shadow-light); }
+      .info-unit { display: flex; flex-direction: column; justify-content: center; }
+      .label-st { font-size: 0.55rem; color: #5a7d80; text-transform: uppercase; font-weight: 800; margin-bottom: 3px; }
+      .val-st { font-size: 0.75rem; color: var(--primary); font-weight: 700; }
+      .isl-val { font-size: 0.85rem; font-weight: 900; color: #222; }
+
+      .action-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; padding: 0 5px; }
+      #full-clock { font-family: 'Courier New', monospace; font-weight: 900; color: white; /*var(--primary);*/ font-size: 1.4rem; letter-spacing: -1px; }
+      
+      .search-box { display: flex; flex-direction: column; align-items: flex-start; }
+      #search-lbl { font-size: 0.55rem; color: var(--warning); font-weight: 900; height: 14px; width: 110px; text-align: center; text-transform: uppercase; }
+      .input-wrap { display: flex; gap: 6px; }
+      
+      input[type="date"] {
+        border: none; padding: 8px; border-radius: 10px; font-size: 0.75rem;
+        background: var(--bg); box-shadow: inset 2px 2px 4px var(--shadow-dark), inset -2px -2px 4px var(--shadow-light);
+        width: 110px; outline: none; font-weight: 600;
+      }
+      
+      .btn { border: none; width: 40px; height: 36px; border-radius: 10px; cursor: pointer; background: var(--bg); color: var(--primary); box-shadow: 3px 3px 6px var(--shadow-dark), -3px -3px 6px var(--shadow-light); display: flex; align-items: center; justify-content: center; font-size: 0.9rem; }
+      .btn-today { color: #0047ab; opacity: 0.3; pointer-events: none; }
+      .btn-today.active { opacity: 1; pointer-events: auto; }
+      
+      .header-block{          position: sticky;          top: 0;          z-index: 1000;
+          background:  linear-gradient(135deg,#1e7f46,#33a05a);  /* linear-gradient(135deg,#1565c0,#42a5f5);(blue-privacy button)  /* #5DA5C2; */
+          padding-top: 10px;          box-shadow: 0 4px 12px rgba(0,0,0,.25);          border-radius: 0 0 20px 20px;        
+          transition: transform 0.5s ease-in-out;  /* Smoothly animates the slide effect over 0.5 seconds */
+        }
+          /* This class pulls the header completely off-screen upwards */
+      .header-block.hidden {          transform: translateY(-100%);
+        }
+          .button-row{          display:flex;          gap:14px;          margin:20px 0 10px;
+        }
+        .menu-btn{          flex:1; border:none; border-radius:22px; padding:16px 12px; color:white; font-size:.85rem; font-weight:700; cursor:pointer;
+          box-shadow:0 4px 12px rgba(0,0,0,.18);          transition:.2s;
+        }
+        .menu-btn i{          font-size:1.4rem;          margin-bottom:6px;
+        }
+        .menu-btn:active{          transform:scale(.96);
+        }
+        .calendar-btn{
+          background:linear-gradient(135deg,#1e7f46,#33a05a);
+        }
+        .about-btn{
+          background:linear-gradient(135deg,#1565c0,#42a5f5);
+        }
+        #controlHubBtn{
+            position:fixed;    bottom:18px;    left:18px;    width:32px;    height:32px;   display: flex; justify-content: center;  align-items: center;   border:none;    border-radius:50%;    cursor:pointer;
+            font-size:20px;    line-height: 1;  box-shadow:0 3px 10px rgba(0,0,0,.35);    z-index:9999; opacity:.55;
+            transition:        opacity .25s ease,    transform .35s ease,        box-shadow .35s ease;
+            transform-origin:  center  center;
+        }
+        #controlHubBtn.open{ transform:rotate(180deg); box-shadow:0 6px 18px rgba(0,0,0,.40);        }
+        #controlHubBtn:hover{  opacity:.9;        }
+          
+        #controlHubMenu{
+            position:fixed;    bottom:80px;    left:18px;    width:230px;    background:white;    border-radius:12px;
+            box-shadow:0 5px 18px rgba(0,0,0,.35);    overflow:hidden;    z-index:9999;
+            opacity:0;    transform:translateY(15px);    visibility:hidden;
+            transition:   opacity .25s ease,    transform .25s ease,   visibility .25s;
+                }
+        #controlHubMenu.show{            opacity:1;            transform:translateY(0);            visibility:visible; }
+        #adminTouchArea {  position: fixed;  bottom: 0;  right: 0;  width: 35px;  height: 35px;  background: transparent;  z-index: 9999;
+              -webkit-tap-highlight-color: transparent;     }
+        .hubItem{ padding:14px 16px;    cursor:pointer;    font-size:15px;    transition:.2s; }
+        .hubItem:hover{  background:#f3f3f3; }
+        .hubSeparator{  border-top:1px solid #ddd;}
+        .hubVersion{    padding:10px;    text-align:center;    font-size:11px;    color:#777;    background:#fafafa;}
+        @keyframes menuAppear{
+            from{
+                opacity:0;  transform:translateY(10px); }
+            to{
+                opacity:1; transform:translateY(0);}    }
+      .modalOverlay{  position:fixed;  inset:0;  background:rgba(0,0,0,.45);  display:flex;  justify-content:center;  align-items:center;  z-index:5000; }
+      .modalCard{ width:340px; max-width:92%; background:white;  border-radius:12px;  padding:20px; box-shadow:0 10px 25px rgba(0,0,0,.25);text-align:center; }
+      /*.settingRow{    display:flex;    flex-direction:column;    gap:10px;      }   */
+      .settingRow select { width:100%; padding:10px 12px; border:none; border-radius:10px; background:var(--bg); font-family:'Poppins',sans-serif; font-size:.85rem;
+          font-weight:700; color:var(--primary);
+          box-shadow: inset 2px 2px 4px var(--shadow-dark), inset -2px -2px 4px var(--shadow-light);
+          outline:none; cursor:pointer; }
+      .offsetBox{  display:flex; justify-content:center;  align-items:center; gap:15px;      }
+      .offsetBox button{  width:36px;  height:36px;      }
+      .buttonRow{ display:flex; gap:8px; justify-content:space-between; margin-top:15px;}
+      .buttonRow button{ flex:1; border:none; border-radius:10px;  padding:10px 8px;  background:var(--bg); color:var(--primary); font-weight:800; cursor:pointer;
+          box-shadow: 3px 3px 6px var(--shadow-dark), -3px -3px 6px var(--shadow-light);   }
+      .buttonRow button:active{ transform:scale(.96);   }
+           
+      .prayer-row { display: grid; grid-template-columns: 100px 1fr 1fr 1fr; align-items: center; padding: 14px 12px; margin-bottom: 12px; border-radius: 18px; text-align: center; gap: 5px; }
+      .raised { box-shadow: 3px 3px 6px var(--shadow-dark), -2px -2px 4px var(--shadow-light); }  /* Reduced from 5px 5px 10px to a tighter, cleaner shadow */
+        /* from ->>> .sunken { box-shadow: inset 3px 3px 6px var(--shadow-dark), inset -3px -3px 6px var(--shadow-light); background: #f0ffff; }  */
+      .sunken { box-shadow: inset 2px 2px 4px var(--shadow-dark), inset -2px -2px 4px var(--shadow-light); background: rgba(0, 0, 0, 0.1); }
+      
+      .n-stack { text-align: left; line-height: 1.1; }
+      .p-sub { font-size: 0.55rem; color: #5a7d80; font-weight: 700; text-transform: uppercase; }
+      .p-name { font-weight: 800; color: var(--primary); font-size: 0.9rem; display: block; }
+      
+      .t-box { display: flex; flex-direction: column; }
+      .lbl { font-size: 0.5rem; color: #5a7d80; text-transform: uppercase; font-weight: 800; margin-bottom: 3px; }
+      .tim { font-family: 'Courier New', monospace; font-weight: 900; font-size: 1.05rem; color: #000; }
+      
+      .sunken .tim, .sunken .p-name { color: var(--warning); }
+      .single { grid-template-columns: 100px 1fr; }
+
+      .footer { text-align: center; margin-top: auto; padding: 25px 0; }
+      .update-txt { font-size: 0.55rem; font-weight: 800; color: var(--primary); text-transform: uppercase; opacity: 0.6; }
+      .disc-link { font-size: 0.65rem; color: var(--primary); text-decoration: underline; cursor: pointer; font-weight: 800; text-transform: uppercase; margin-top: 10px; display: inline-block; }
+
+      .loader { border: 4px solid #f3f3f3; border-top: 4px solid var(--primary); border-radius: 50%; width: 35px; height: 35px; animation: spin 0.4s linear infinite; margin: 30px auto; }
+      @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+     
+      #settingsSummary{    font-size:.75rem;    line-height:1.6;    padding:12px;    border-radius:12px;    background:#f5ffff;    color:var(--primary);}
+
+      /* ---------- Reusable Dialog ---------- */
+
+        .dialog-overlay{    position:fixed;    inset:0;    background:rgba(0,0,0,.45);    display:none;    justify-content:center;    align-items:center;    z-index:99999;
+            animation:fadeIn .2s ease;}
+        .dialog-box{  width:90%;  max-width:340px;  background:#fff;   border-radius:18px;  padding:22px;  text-align:center;  box-shadow:0 10px 30px rgba(0,0,0,.25);
+            animation:popIn .22s ease;  font-family:inherit;        }
+        
+        .dialog-icon{            font-size:42px;            margin-bottom:12px;        }
+        
+        .dialog-title{            font-size:20px;            font-weight:bold;            margin-bottom:12px;        }
+        
+        .dialog-message{            font-size:15px;            line-height:1.5;            white-space:pre-line;            color:#444;            margin-bottom:22px;   }
+        
+        .dialog-btn{  width:100%;  border:none;   border-radius:10px;    padding:12px;            font-size:16px;            cursor:pointer;
+            background:#1e88e5;            color:#fff;        }
+        
+        .dialog-btn:hover{            opacity:.9;        }
+        
+        @keyframes fadeIn{            from{opacity:0;}            to{opacity:1;}        }
+        
+        @keyframes popIn{            from{                transform:scale(.9);                opacity:0;            }
+            to{                transform:scale(1);                opacity:1;            }
+        }
+      /* =====================================================
+   HIJRI ARCHIVES
+   ===================================================== */
+
+.archiveOverlay {    position: fixed;    inset: 0;    background: rgba(0,0,0,.55);    z-index: 6000;    display: flex;    justify-content: center;    align-items: center;
+    padding: 15px;    box-sizing: border-box;}
+.archiveCard {    width: 100%;    max-width: 470px;    max-height: 90vh;    background: white;    border-radius: 20px;    box-shadow: 0 12px 35px rgba(0,0,0,.35);
+    overflow: hidden;    display: flex;    flex-direction: column;}
+.archiveHeader {    display: flex;    justify-content: space-between;    align-items: center;    padding: 15px 18px;    background: linear-gradient(135deg,#1e7f46,#33a05a);
+    color: white;}
+
+.archiveHeader h2 {    margin: 0;    font-size: 1rem;    font-weight: 800;}
+.archiveHeader button {    border: none;    background: transparent;    color: white;    font-size: 1.2rem;    cursor: pointer;}
+.archiveControls {    padding: 15px 18px 10px;}
+.archiveControls label {    display: block;    font-size: .65rem;    color: #5a7d80;    font-weight: 800;    text-transform: uppercase;    margin-bottom: 6px;}
+#archiveYearSelect {    width: 100%;    padding: 10px;    border: none;    border-radius: 10px;    background: #f3f7f7;    box-shadow: inset 2px 2px 4px rgba(0,0,0,.15);
+    font-size: .85rem;    font-weight: 700;    outline: none;}
+.archiveContent {    padding: 10px 18px;    overflow-y: auto;    flex: 1;}
+.archiveLoader {    text-align: center;    padding: 30px;    color: #777;    font-size: .8rem;}
+.archiveMonthRow {    display: flex;    justify-content: space-between;    align-items: center;    padding: 11px 5px;    border-bottom: 1px solid #e5eeee;}
+.archiveMonthName {    font-size: .75rem;    font-weight: 800;    color: var(--primary);}
+.archiveMonthDate {    font-family: 'Courier New', monospace;    font-size: .75rem;    font-weight: 700;    color: #222;}
+.archiveOriginal {    overflow-x: auto;    padding-bottom: 10px;}
+.archiveOriginal table {    border-collapse: collapse;    min-width: 800px;    width: 100%;    font-size: .65rem;}
+.archiveOriginal th,
+.archiveOriginal td {    border: 1px solid #ccc;    padding: 7px;    text-align: center;    white-space: nowrap;}
+.archiveOriginal th {    background: #eef5f3;    color: var(--primary);    font-weight: 800;}
+.archiveButtons {    display: flex;    gap: 10px;    padding: 12px 18px 18px;}
+.archiveButtons button {    flex: 1;    border: none;    padding: 10px;    border-radius: 10px;    cursor: pointer;    font-weight: 700;    font-size: .7rem;}
+      
+/* =========================================
+   Entire Month Timetable
+   ========================================= */
+
+.monthly-timetable {  margin-top: 20px;  background: #fff;  border-radius: 20px;  box-shadow: 4px 4px 10px var(--shadow-dark);  overflow: hidden;}
+.timetable-header {
+  display: flex;  align-items: center;  justify-content: space-between;  padding: 15px 18px;  color: var(--primary);  font-size: 0.8rem;  font-weight: 900;  text-transform: uppercase;
+  cursor: pointer;  user-select: none;}
+#timetableArrow { display: inline-block;  transition: transform 0.3s ease;}
+.monthly-timetable.open #timetableArrow {  transform: rotate(180deg);}
+
+/* Monthly timetable month selector */
+
+.month-selector {  display: flex;  gap: 6px;  padding: 10px 12px;  overflow-x: auto;  scrollbar-width: thin;}
+.month-btn {  flex: 0 0 auto;  border: none;  border-radius: 10px;  padding: 7px 11px;  background: var(--bg);  color: var(--primary);  font-size: 0.7rem;  font-weight: 800;
+  cursor: pointer;  transition: all 0.2s ease;}
+.month-btn.active {  background: var(--primary);  color: white;}
+.month-btn:active {  transform: scale(0.95);}
+
+/* =========================================
+   Monthly Timetable — Table Layout
+   ========================================= */
+
+.timetable-scroll {  max-height: 420px;  overflow: auto;  border-top: 1px solid #e0e0e0;}
+#timetableTable {  width: max-content;  min-width: 100%;  border-collapse: separate;  border-spacing: 0;  font-size: 0.72rem;  white-space: nowrap;}
+
+#timetableTable th,
+#timetableTable td {  padding: 9px 12px;  text-align: center;  border-right: 1px solid #e5e5e5;  border-bottom: 1px solid #e5e5e5;}
+#timetableTable thead th {  position: sticky;  top: 0;  z-index: 2;  background: var(--primary);  color: #fff;  font-weight: 800;}
+#timetableTable tbody tr:nth-child(even) {  background: var(--bg);}
+#timetableTable tbody tr:hover {  background: #eaf4ee;}
+
+/* =========================================
+   Sticky Date Column — Horizontal Scrolling
+   ========================================= */
+
+#timetableTable th:first-child,
+#timetableTable td:first-child {  position: sticky;  left: 0;  z-index: 1;  background: #fff;}
+
+/* Keep the top-left header cell above other cells */
+#timetableTable thead th:first-child {  z-index: 3;  background: var(--primary);  color: #fff;}
+
+/* Preserve alternate row shading on sticky date cells */
+#timetableTable tbody tr:nth-child(even) td:first-child {  background: var(--bg);}
+
+/* Collapse timetable content by default */
+
+.monthly-timetable:not(.open) .month-selector,
+.monthly-timetable:not(.open) .timetable-scroll {  display: none;}
+
+/* Prohibited prayer-time columns */
+#timetableTable th:nth-child(6),
+#timetableTable td:nth-child(6),
+#timetableTable th:nth-child(7),
+#timetableTable td:nth-child(7),
+#timetableTable th:nth-child(12),
+#timetableTable td:nth-child(12) {
+  background: #fbe3e3;
+  color: #8b1e1e;
+}
+
+/* Keep prohibited-time headers distinct */
+#timetableTable thead th:nth-child(6),
+#timetableTable thead th:nth-child(7),
+#timetableTable thead th:nth-child(12) {
+  background: #b83232;
+  color: #fff;
+}
+
+/* Monthly timetable — raw sea-level values notice */
+.timetable-notice {  padding: 8px 12px 2px;  color: #8b1e1e;  font-size: 0.7rem;  font-weight: 800;  text-align: center;}
+.monthly-timetable:not(.open) .timetable-notice {  display: none;}
