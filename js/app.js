@@ -807,11 +807,11 @@ h += tripleRow(    "Esha",      "Night Prayer",    eshaStart,   eshaAzaan,   esh
 
           // new added check for magrib rollover
             const temporaryHijri = applyMaghribHijriRollover({
-                moonSightedDate: yearData.moonSighted,
+                moonSightedDate: yearData.sightDate,
                 maghribTime: maghribStart,
-                currentHijriMonth: hijriMonth,
-                currentHijriYear: hijriYear,
-                currentHijriDay: hijriDay
+                currentHijriMonth: yearData.hijriMonth,
+                currentHijriYear: yearData.hijri.plit(" ").pop(),
+              //  currentHijriDay: hijriDay
             });
             
             if (temporaryHijri) {
