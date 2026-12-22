@@ -685,10 +685,13 @@ function renderDayData(d = yearData, targetDateObj = new Date()) {
     const eshaJamaat = r[15];
              // new added check for magrib rollover
             const temporaryHijri = applyMaghribHijriRollover({
-                moonSightedDate: yearData.sightDate,
+                moonSightedDate: d.sightDate,
                 maghribTime: maghribStart,
-                currentHijriMonth: yearData.hijriMonth,
-                currentHijriYear: yearData.hijri.split(" ").pop()
+                currentHijriMonth: d.hijriMonth,
+                currentHijriYear: d.hijri.split(" ").pop()
+                  console.log("Prayer row:", r);
+                  console.log("Raw Maghrib (r[12]):", r[12]);
+                  console.log("Adjusted Maghrib Start:", maghribStart);
               //  currentHijriDay: hijriDay
             });
             
