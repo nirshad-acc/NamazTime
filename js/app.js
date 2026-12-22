@@ -688,7 +688,7 @@ function renderDayData(d = yearData, targetDateObj = new Date()) {
                 moonSightedDate: d.sightDate,
                 maghribTime: maghribStart,
                 currentHijriMonth: d.hijriMonth,
-                currentHijriYear: d.hijri.split(" ").pop()
+                currentHijriYear: d.hijri.split(" ").pop();
                   console.log("Prayer row:", r);
                   console.log("Raw Maghrib (r[12]):", r[12]);
                   console.log("Adjusted Maghrib Start:", maghribStart);
