@@ -683,6 +683,19 @@ function renderDayData(d = yearData, targetDateObj = new Date()) {
     const eshaStart = adjustTime(r[13], offset);
     const eshaAzaan = r[14];
     const eshaJamaat = r[15];
+             // new added check for magrib rollover
+            const temporaryHijri = applyMaghribHijriRollover({
+                moonSightedDate: yearData.sightDate,
+                maghribTime: maghribStart,
+                currentHijriMonth: yearData.hijriMonth,
+                currentHijriYear: yearData.hijri.split(" ").pop()
+              //  currentHijriDay: hijriDay
+            });
+            
+            if (temporaryHijri) {
+                updateTemporaryHijriDisplay(temporaryHijri);
+            }
+
     // -------------------------------------------------
     // HTML
     // -------------------------------------------------
@@ -805,22 +818,7 @@ h += tripleRow(    "Esha",      "Night Prayer",    eshaStart,   eshaAzaan,   esh
         ? `${ev.day} - ${gregorianDate}`
         : ev.day;
 
-          // new added check for magrib rollover
-            const temporaryHijri = applyMaghribHijriRollover({
-                moonSightedDate: yearData.sightDate,
-                maghribTime: maghribStart,
-                currentHijriMonth: yearData.hijriMonth,
-                currentHijriYear: yearData.hijri.split(" ").pop()
-              //  currentHijriDay: hijriDay
-            });
-            
-            if (temporaryHijri) {
-                updateTemporaryHijriDisplay(temporaryHijri);
-            }
-
-
-
-          
+             
       h += `<div style="display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid #f2f7f7; font-size: 0.8rem;">
           <span style="font-weight: 900; color: var(--primary);">${displayDay}</span>
           <span>${ev.detail}</span>
