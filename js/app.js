@@ -708,11 +708,11 @@ function renderDayData(d = yearData, targetDateObj = new Date()) {
                  
               //  currentHijriDay: hijriDay
             });
-*/           
+           
             if (temporaryHijri) {
                 updateTemporaryHijriDisplay(temporaryHijri);
             }
-
+*/
     // -------------------------------------------------
     // HTML
     // -------------------------------------------------
