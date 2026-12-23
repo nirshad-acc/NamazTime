@@ -687,6 +687,19 @@ function renderDayData(d = yearData, targetDateObj = new Date()) {
                   console.log("Prayer row:", r);
                   console.log("Raw Maghrib (r[12]):", r[12]);
                   console.log("Adjusted Maghrib Start:", maghribStart);
+      
+                  const temporaryHijri = applyMaghribHijriRollover({
+                      maghribTime: maghribStart,
+                      currentHijriMonth: d.hijriMonth,
+                      currentHijriYear: d.hijri.split(" ").pop(),
+                      currentHijriDay: Number(d.hijri.trim().split(/\s+/)[0])
+                  });
+                  
+                  if (temporaryHijri) {
+                      updateTemporaryHijriDisplay(temporaryHijri);
+                  }
+
+/*      
             const temporaryHijri = applyMaghribHijriRollover({
                 moonSightedDate: d.sightDate,
                 maghribTime: maghribStart,
@@ -695,7 +708,7 @@ function renderDayData(d = yearData, targetDateObj = new Date()) {
                  
               //  currentHijriDay: hijriDay
             });
-            
+*/           
             if (temporaryHijri) {
                 updateTemporaryHijriDisplay(temporaryHijri);
             }
@@ -1182,6 +1195,62 @@ function renderMonthlyTimetable(monthIndex) {
 
 
 function applyMaghribHijriRollover({
+    maghribTime,
+    currentHijriMonth,
+    currentHijriYear,
+    currentHijriDay
+}) {
+    // No Moon Sighted Date check for temporary testing.
+
+    if (!maghribTime || maghribTime === "---") return null;
+
+    // Parse adjusted Maghrib time (HH.MM)
+    const timeParts = maghribTime.replace(":", ".").split(".");
+    if (timeParts.length !== 2) return null;
+
+    const hours = Number(timeParts[0]);
+    const minutes = Number(timeParts[1]);
+
+    if (
+        !Number.isInteger(hours) ||
+        !Number.isInteger(minutes) ||
+        hours < 0 || hours > 23 ||
+        minutes < 0 || minutes > 59
+    ) return null;
+
+    const today = new Date();
+
+    const nowMinutes = today.getHours() * 60 + today.getMinutes();
+    const maghribMinutes = hours * 60 + minutes;
+
+    // Before Maghrib: retain existing display.
+    if (nowMinutes < maghribMinutes) return null;
+
+    // Daily Hijri rollover.
+    let nextDay = Number(currentHijriDay) + 1;
+    let nextMonth = Number(currentHijriMonth);
+    let nextYear = Number(currentHijriYear);
+
+    // Assume 30 days per month for this test.
+    if (nextDay > 30) {
+        nextDay = 1;
+        nextMonth++;
+
+        if (nextMonth > 12) {
+            nextMonth = 1;
+            nextYear++;
+        }
+    }
+
+    return {
+        day: nextDay,
+        month: nextMonth,
+        year: nextYear
+    };
+}
+
+/*
+function applyMaghribHijriRollover({
     moonSightedDate,
     maghribTime,
     currentHijriMonth,
@@ -1255,7 +1324,38 @@ function applyMaghribHijriRollover({
     };
 }
 
+*/
+function updateTemporaryHijriDisplay(rollover) {
+    if (!rollover) return false;
 
+    const hijriDisplay = document.getElementById("isl-hero");
+
+    if (!hijriDisplay) return false;
+
+    const hijriMonths = [
+        "Muharram",
+        "Safar",
+        "Rabi Al-Awwal",
+        "Rabi Al-Thani",
+        "Jumada Al-Awwal",
+        "Jumada Al-Akhirah",
+        "Rajab",
+        "Sha'ban",
+        "Ramadan",
+        "Shawwal",
+        "Dhul Qa'dah",
+        "Dhul Hijjah"
+    ];
+
+    const monthName = hijriMonths[rollover.month - 1];
+
+    hijriDisplay.textContent =
+        `${rollover.day} ${monthName} ${rollover.year}`;
+
+    return true;
+}
+
+/*
 function updateTemporaryHijriDisplay(rollover) {
     if (!rollover) return false;
 
@@ -1285,4 +1385,4 @@ function updateTemporaryHijriDisplay(rollover) {
 
     return true;
 }
-
+*/
