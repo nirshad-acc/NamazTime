@@ -685,10 +685,14 @@ function renderDayData(d = yearData, targetDateObj = new Date()) {
     const eshaJamaat = r[15];
 
       // new added check for magrib rollover
+                  const hijriSettings = JSON.parse(
+                            localStorage.getItem("hijriSettingsMarker") || "null"
+                        );
      
                   const temporaryHijri = applyMaghribHijriRollover({
                       maghribTime: maghribStart,
-                      currentHijriMonth: d.hijriMonth,
+                     // currentHijriMonth: d.hijriMonth,
+                      currentHijriMonth: hijriSettings?.hijriMonth,
                       currentHijriYear: d.hijri.split(" ").pop(),
                       currentHijriDay: Number(d.hijri.trim().split(/\s+/)[0])
                   });
