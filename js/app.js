@@ -47,14 +47,14 @@
         if (USE_YEAR_CACHE) {
           yearData = await fetchWholeYear();
           renderDayData(yearData, new Date());
-
+/*   removed temporarily to check hijrimonth returns 7
             localStorage.setItem("hijriSettingsMarker", JSON.stringify({
                 moonSighted: yearData.sightDate,
                 hijriMonth: yearData.hijriMonth,
                 hijriMonthName: yearData.hijriMonth,
                 hijriYear: yearData.hijri.split(" ").pop()
             }));
-          
+ */        
         } else {
         } 
         
