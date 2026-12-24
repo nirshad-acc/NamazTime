@@ -688,7 +688,13 @@ function renderDayData(d = yearData, targetDateObj = new Date()) {
                   const hijriSettings = JSON.parse(
                             localStorage.getItem("hijriSettingsMarker") || "null"
                         );
-     
+
+                        console.log("===== HIJRI ROLLOVER INPUTS =====");
+                        console.log("Maghrib Start:", maghribStart);
+                        console.log("Hijri Settings:", hijriSettings);
+                        console.log("Month Number:", hijriSettings?.hijriMonth);
+                        console.log("Hijri Date:", d.hijri);
+                        console.log("=================================");
                   const temporaryHijri = applyMaghribHijriRollover({
                       maghribTime: maghribStart,
                      // currentHijriMonth: d.hijriMonth,
