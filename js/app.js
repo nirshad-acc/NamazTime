@@ -684,49 +684,67 @@ function renderDayData(d = yearData, targetDateObj = new Date()) {
     const eshaAzaan = r[14];
     const eshaJamaat = r[15];
 
-      // new added check for magrib rollover
-                  const hijriSettings = JSON.parse(
-                            localStorage.getItem("hijriSettingsMarker") || "null"
-                        );
+// MAGHRIB HIJRI ROLLOVER — use the selected date's Hijri date
 
-                        console.log("===== HIJRI ROLLOVER INPUTS =====");
-                        console.log("Maghrib Start:", maghribStart);
-                        console.log("Hijri Settings:", hijriSettings);
-                        console.log("Month Number:", hijriSettings?.hijriMonth);
-                        console.log("Hijri Date:", d.hijri);
-                        console.log("=================================");
-                  const temporaryHijri = applyMaghribHijriRollover({
-                      maghribTime: maghribStart,
-                     // currentHijriMonth: d.hijriMonth,
-                      currentHijriMonth: hijriSettings?.hijriMonth,
-                      currentHijriYear: d.hijri.split(" ").pop(),
-                      currentHijriDay: Number(d.hijri.trim().split(/\s+/)[0])
-                  });
-
-                  console.log("Hijri month 23 dec 14hr:", d.hijriMonth);
-                  console.log("Hijri year 23 dec 14hr:", d.hijri.split(" ").pop());
-                  console.log("Hijri day 23 dec 14hr:", d.hijri.trim().split(/\s+/)[0]);
-                  console.log("Temporary rollover 23 dec 14hr:", temporaryHijri);
-
-      
-                  if (temporaryHijri) {
-                      updateTemporaryHijriDisplay(temporaryHijri);
-                  }
-
-/*      
-            const temporaryHijri = applyMaghribHijriRollover({
-                moonSightedDate: d.sightDate,
-                maghribTime: maghribStart,
-                currentHijriMonth: d.hijriMonth,
-                currentHijriYear: d.hijri.split(" ").pop()
-                 
-              //  currentHijriDay: hijriDay
-            });
-           
-            if (temporaryHijri) {
-                updateTemporaryHijriDisplay(temporaryHijri);
+            const now = new Date();
+            const isSelectedToday =
+                targetDateObj.getFullYear() === now.getFullYear() &&
+                targetDateObj.getMonth() === now.getMonth() &&
+                targetDateObj.getDate() === now.getDate();
+            
+            // Only apply the live Maghrib rollover when viewing today.
+            // Historical and future date searches retain their calculated Hijri date.
+            if (isSelectedToday) {
+                const hijriSettings = JSON.parse(
+                    localStorage.getItem("hijriSettingsMarker") || "null"
+                );
+            
+                const hijriMonths = [
+                    "Muharram",
+                    "Safar",
+                    "Rabi Al-Awwal",
+                    "Rabi Al-Thani",
+                    "Jumada Al-Awwal",
+                    "Jumada Al-Akhirah",
+                    "Rajab",
+                    "Sha'ban",
+                    "Ramadan",
+                    "Shawwal",
+                    "Dhul Qa'dah",
+                    "Dhul Hijjah"
+                ];
+            
+                const hijriMatch = calculatedHijri.match(
+                    /^(\d+)\s+(.+?)\s+(\d{4})$/
+                );
+            
+                if (hijriMatch) {
+                    const currentHijriDay = Number(hijriMatch[1]);
+                    const currentHijriMonthName = hijriMatch[2];
+                    const currentHijriYear = Number(hijriMatch[3]);
+            
+                    const currentHijriMonth =
+                        hijriMonths.indexOf(currentHijriMonthName) + 1;
+            
+                    if (currentHijriMonth > 0) {
+            
+                        const temporaryHijri = applyMaghribHijriRollover({
+                            maghribTime: maghribStart,
+                            currentHijriMonth: currentHijriMonth,
+                            currentHijriYear: currentHijriYear,
+                            currentHijriDay: currentHijriDay
+                        });
+            
+                        if (temporaryHijri) {
+                            updateTemporaryHijriDisplay(temporaryHijri);
+                        }
+                    }
+                }
+            
+                console.log("Selected Hijri date:", calculatedHijri);
+                console.log("Hijri settings:", hijriSettings);
             }
-*/
+
     // -------------------------------------------------
     // HTML
     // -------------------------------------------------
