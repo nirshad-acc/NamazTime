@@ -615,6 +615,72 @@ function renderDayData(d = yearData, targetDateObj = new Date()) {
     // -------------------------------------------------
     const todayStr = getLocalDateString();
     let calculatedHijri = d.hijri || "--";
+
+    const anchorGregorian = localStorage.getItem("hijriAnchorGregorian");
+    const anchorHijri = localStorage.getItem("hijriAnchorString");
+
+    if (anchorGregorian && anchorHijri) {
+        const anchorDate = new Date(anchorGregorian + "T00:00:00");
+
+        const diffDays = Math.floor(
+            (targetDateObj - anchorDate) /
+            (1000 * 60 * 60 * 24)
+        );
+
+        if (diffDays === 0) {
+            calculatedHijri = anchorHijri;
+
+        } else {
+            const match = anchorHijri.match(
+                /^(\d+)\s+(.+?)\s+(\d{4})$/
+            );
+
+            if (match) {
+                const baseDay = parseInt(match[1], 10);
+                const baseMonthName = match[2];
+                const baseYear = parseInt(match[3], 10);
+                const hijriMonths = [
+                    "Muharram", "Safar", "Rabi Al-Awwal", "Rabi Al-Thani", "Jumada Al-Awwal", "Jumada Al-Akhirah", "Rajab", "Sha'ban", "Ramadan", "Shawwal",
+                    "Dhul Qa'dah", "Dhul Hijjah" ];
+
+                const baseMonthIndex = hijriMonths.indexOf(baseMonthName);
+
+                if (
+                    baseDay >= 1 &&
+                    baseDay <= 30 &&
+                    baseMonthIndex !== -1
+                ) {
+
+                    // FORWARD DATE SELECTION
+                    // Assume 30 days per Hijri month.
+                    if (diffDays > 0) {
+                        const totalDays = (baseDay - 1) + diffDays;
+                        const monthAdvance =  Math.floor(totalDays / 30);
+                        const newDay =  (totalDays % 30) + 1;
+                        const totalMonths =   baseMonthIndex + monthAdvance;
+                        const newMonthIndex =  totalMonths % 12;
+                        const yearAdvance =  Math.floor(totalMonths / 12);
+                        const newYear =  baseYear + yearAdvance;
+                        calculatedHijri =   `${newDay} ${hijriMonths[newMonthIndex]} ${newYear}`;
+                    } else {
+                        // BACKWARD DATE SELECTION
+                        // Preserve existing safety behaviour.
+                        // Do not invent previous Hijri months.
+                        const newDay = baseDay + diffDays;
+                        calculatedHijri =
+                            (newDay > 0 && newDay <= 30)
+                                ? `${newDay} ${baseMonthName} ${baseYear}`
+                                : "--";
+                    }
+                }
+            }
+        }
+    }
+
+    document.getElementById("isl-hero").innerText = calculatedHijri;
+/*
+    const todayStr = getLocalDateString();
+    let calculatedHijri = d.hijri || "--";
     const anchorGregorian = localStorage.getItem("hijriAnchorGregorian");
     const anchorHijri = localStorage.getItem("hijriAnchorString");
     if (anchorGregorian && anchorHijri) {
@@ -639,6 +705,7 @@ function renderDayData(d = yearData, targetDateObj = new Date()) {
         }
     }
     document.getElementById("isl-hero").innerText = calculatedHijri;
+*/
     document.getElementById("lastUpd").innerText =
         "Last Sync: " + new Date().toLocaleTimeString( "en-GB", {hour: "2-digit", minute: "2-digit"} );
     // -------------------------------------------------
@@ -700,18 +767,8 @@ function renderDayData(d = yearData, targetDateObj = new Date()) {
                 );
             
                 const hijriMonths = [
-                    "Muharram",
-                    "Safar",
-                    "Rabi Al-Awwal",
-                    "Rabi Al-Thani",
-                    "Jumada Al-Awwal",
-                    "Jumada Al-Akhirah",
-                    "Rajab",
-                    "Sha'ban",
-                    "Ramadan",
-                    "Shawwal",
-                    "Dhul Qa'dah",
-                    "Dhul Hijjah"
+                    "Muharram", "Safar", "Rabi Al-Awwal",  "Rabi Al-Thani", "Jumada Al-Awwal", "Jumada Al-Akhirah", "Rajab", "Sha'ban", "Ramadan", "Shawwal",
+                    "Dhul Qa'dah", "Dhul Hijjah"
                 ];
             
                 const hijriMatch = calculatedHijri.match(
@@ -722,9 +779,7 @@ function renderDayData(d = yearData, targetDateObj = new Date()) {
                     const currentHijriDay = Number(hijriMatch[1]);
                     const currentHijriMonthName = hijriMatch[2];
                     const currentHijriYear = Number(hijriMatch[3]);
-            
-                    const currentHijriMonth =
-                        hijriMonths.indexOf(currentHijriMonthName) + 1;
+                    const currentHijriMonth = hijriMonths.indexOf(currentHijriMonthName) + 1;
             
                     if (currentHijriMonth > 0) {
             
