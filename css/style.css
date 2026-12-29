@@ -118,7 +118,7 @@
       
       .sunken .tim, .sunken .p-name { color: var(--warning); }
       .single { grid-template-columns: 100px 1fr; }
-
+      .hijri-note { text-align: center; font-size: 11px; font-weight: 500;        opacity: 0.7;        padding: 5px 0 8px;        letter-spacing: 0.3px;      }
       .footer { text-align: center; margin-top: auto; padding: 25px 0; }
       .update-txt { font-size: 0.55rem; font-weight: 800; color: var(--primary); text-transform: uppercase; opacity: 0.6; }
       .disc-link { font-size: 0.65rem; color: var(--primary); text-decoration: underline; cursor: pointer; font-weight: 800; text-transform: uppercase; margin-top: 10px; display: inline-block; }
@@ -133,21 +133,14 @@
         .dialog-overlay{    position:fixed;    inset:0;    background:rgba(0,0,0,.45);    display:none;    justify-content:center;    align-items:center;    z-index:99999;
             animation:fadeIn .2s ease;}
         .dialog-box{  width:90%;  max-width:340px;  background:#fff;   border-radius:18px;  padding:22px;  text-align:center;  box-shadow:0 10px 30px rgba(0,0,0,.25);
-            animation:popIn .22s ease;  font-family:inherit;        }
-        
-        .dialog-icon{            font-size:42px;            margin-bottom:12px;        }
-        
-        .dialog-title{            font-size:20px;            font-weight:bold;            margin-bottom:12px;        }
-        
-        .dialog-message{            font-size:15px;            line-height:1.5;            white-space:pre-line;            color:#444;            margin-bottom:22px;   }
-        
+            animation:popIn .22s ease;  font-family:inherit;        }        
+        .dialog-icon{            font-size:42px;            margin-bottom:12px;        }        
+        .dialog-title{            font-size:20px;            font-weight:bold;            margin-bottom:12px;        }        
+        .dialog-message{            font-size:15px;            line-height:1.5;            white-space:pre-line;            color:#444;            margin-bottom:22px;   }        
         .dialog-btn{  width:100%;  border:none;   border-radius:10px;    padding:12px;            font-size:16px;            cursor:pointer;
-            background:#1e88e5;            color:#fff;        }
-        
-        .dialog-btn:hover{            opacity:.9;        }
-        
-        @keyframes fadeIn{            from{opacity:0;}            to{opacity:1;}        }
-        
+            background:#1e88e5;            color:#fff;        }        
+        .dialog-btn:hover{            opacity:.9;        }        
+        @keyframes fadeIn{            from{opacity:0;}            to{opacity:1;}        }        
         @keyframes popIn{            from{                transform:scale(.9);                opacity:0;            }
             to{                transform:scale(1);                opacity:1;            }
         }
