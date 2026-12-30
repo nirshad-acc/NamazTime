@@ -118,7 +118,7 @@
       
       .sunken .tim, .sunken .p-name { color: var(--warning); }
       .single { grid-template-columns: 100px 1fr; }
-      .hijri-note { text-align: center; font-size: 12px; font-weight: 500; color: white; opacity: 0.7; padding: 0; margin-top: -10px; margin-bottom: 4px; Position: relative; left: 80px; white-space: nowrap; letter-spacing: 0.3px;      }
+      .hijri-note { text-align: center; font-size: 11px; font-weight: 200; color: white; padding: 0; margin-top: -10px; margin-bottom: 4px; Position: relative; left: 60px; white-space: nowrap; letter-spacing: 0.3px;      }
       .footer { text-align: center; margin-top: auto; padding: 25px 0; }
       .update-txt { font-size: 0.55rem; font-weight: 800; color: var(--primary); text-transform: uppercase; opacity: 0.6; }
       .disc-link { font-size: 0.65rem; color: var(--primary); text-decoration: underline; cursor: pointer; font-weight: 800; text-transform: uppercase; margin-top: 10px; display: inline-block; }
