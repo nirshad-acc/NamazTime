@@ -413,12 +413,8 @@ async function checkForUpdates() {
                 localStorage.setItem( YEAR_CACHE_KEY, JSON.stringify({ lastSync: Date.now(), data: latest
                     })
                 );            
-/* removed temporarily to check hijri anchor dates- thur 17 Dec 2026 : 11:10
-                // 🔥 IMPORTANT: reset Hijri anchor to the new official date
-                localStorage.setItem("hijriAnchorGregorian", getLocalDateString() );            
-                localStorage.setItem("hijriAnchorString", latest.hijri);  
-*/
-                // Update in-memory copy
+
+              // Update in-memory copy
                 yearData = latest;
             
                 // Refresh screen
@@ -474,17 +470,7 @@ async function checkHijriSettings() {
           console.error("Invalid Moon Sighted Date:", settings.moonSighted);
           return;
       }
- /*    
-        // Moon-sighted date → first day of new Hijri month is next Gregorian day
-        const firstDay = new Date(settings.moonSighted + "T00:00:00");
-        firstDay.setDate(firstDay.getDate() + 1);
-
-        const firstDayStr =
-            firstDay.getFullYear() + "-" +
-            String(firstDay.getMonth() + 1).padStart(2, "0") + "-" +
-            String(firstDay.getDate()).padStart(2, "0");
-
-   */       
+       
         const newHijriAnchor =
             "1 " + settings.hijriMonthName + " " + settings.hijriYear;
 
@@ -528,12 +514,10 @@ function getFirstHijriDayFromMoonDate(moonDate) {
 async function checkHijriSettings() {
 
     try {
-
         const response = await fetch(`${API_URL}?action=getSettings`);
         const settings = await response.json();
 
         if (!settings || settings.error) return;
-
             if (yearData) {
                 yearData.nextNewMoon = settings.nextNewMoon || "";
             }
@@ -678,34 +662,7 @@ function renderDayData(d = yearData, targetDateObj = new Date()) {
     }
 
     document.getElementById("isl-hero").innerText = calculatedHijri;
-/*
-    const todayStr = getLocalDateString();
-    let calculatedHijri = d.hijri || "--";
-    const anchorGregorian = localStorage.getItem("hijriAnchorGregorian");
-    const anchorHijri = localStorage.getItem("hijriAnchorString");
-    if (anchorGregorian && anchorHijri) {
-        const anchorDate = new Date(anchorGregorian + "T00:00:00");
-        const diffDays = Math.floor(
-            (targetDateObj - anchorDate) /
-            (1000 * 60 * 60 * 24)
-        );
-        if (diffDays === 0) {
-            calculatedHijri = anchorHijri;
-        } else {
-            const match = anchorHijri.match(/^(\d+)\s+(.+)$/);
-            if (match) {
-                const baseDay = parseInt(match[1], 10);
-                const monthText = match[2];
-                const newDay = baseDay + diffDays;
-                calculatedHijri =
-                    (newDay > 0 && newDay <= 30)
-                        ? `${newDay} ${monthText}`
-                        : "--";
-            }
-        }
-    }
-    document.getElementById("isl-hero").innerText = calculatedHijri;
-*/
+
     document.getElementById("lastUpd").innerText =
         "Last Sync: " + new Date().toLocaleTimeString( "en-GB", {hour: "2-digit", minute: "2-digit"} );
     // -------------------------------------------------
@@ -1183,7 +1140,6 @@ function displayArchiveYear(rowIndex) {
         `;
 }
 
-
 function toggleOriginalYearsView() {
     if (!hijriArchiveData) return;
     const content =
@@ -1228,7 +1184,20 @@ function closeHijriArchives() {
 function toggleMonthlyTimetable() {
   const timetable = document.getElementById('monthlyTimetable');
   if (!timetable) return;
+  timetable.classList.toggle('open');}
+
+function toggleMonthlyTimetable() {
+  const timetable = document.getElementById('monthlyTimetable');
+  const header = document.querySelector('.header-block');
+
+  if (!timetable || !header) return;
+
+  // Toggle monthly timetable
   timetable.classList.toggle('open');
+
+  // Hide or restore the dashboard header
+  const isOpen = timetable.classList.contains('open');
+  header.classList.toggle('hidden', isOpen);
 }
 
 function selectTimetableMonth(monthIndex) {
